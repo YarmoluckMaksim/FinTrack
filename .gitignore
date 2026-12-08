@@ -1,0 +1,16 @@
+# .NET build
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# SQLite databáze
+*.db
+*.db-shm
+*.db-wal
+*.db-journal

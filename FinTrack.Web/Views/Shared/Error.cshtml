@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = L["TTL_ERROR"];
+}
+
+<h1 class="text-danger">@L["TTL_ERROR"]</h1>
+<p class="text-danger">@L["ERR_UNEXPECTED"]</p>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@L["LBL_REQUEST_ID"]:</strong> <code>@Model.RequestId</code>
+    </p>
+}

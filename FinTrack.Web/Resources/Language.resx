@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TTL_APP" xml:space="preserve">
+    <value>FinTrack</value>
+  </data>
+  <data name="TTL_OVERVIEW" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="TTL_ERROR" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="NAV_OVERVIEW" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="NAV_ACCOUNTS" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="NAV_TRANSACTIONS" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="NAV_CATEGORIES" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="LBL_TOGGLE_NAVIGATION" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="LBL_REQUEST_ID" xml:space="preserve">
+    <value>Request ID</value>
+  </data>
+  <data name="MSG_WELCOME" xml:space="preserve">
+    <value>Welcome to FinTrack</value>
+  </data>
+  <data name="MSG_WELCOME_SUBTITLE" xml:space="preserve">
+    <value>Simple personal finance tracking.</value>
+  </data>
+  <data name="MSG_COMING_SOON" xml:space="preserve">
+    <value>This section is coming soon.</value>
+  </data>
+  <data name="ERR_UNEXPECTED" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+</root>

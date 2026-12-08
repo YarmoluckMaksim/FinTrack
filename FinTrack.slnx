@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FinTrack.Application/FinTrack.Application.csproj" />
+  <Project Path="FinTrack.Business/FinTrack.Business.csproj" />
+  <Project Path="FinTrack.Data/FinTrack.Data.csproj" />
+  <Project Path="FinTrack.Shared/FinTrack.Shared.csproj" />
+  <Project Path="FinTrack.Web/FinTrack.Web.csproj" />
+</Solution>
