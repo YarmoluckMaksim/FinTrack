@@ -6,18 +6,16 @@ namespace FinTrack.Data.Seed
     // Naplnění prázdné databáze testovacími daty
     public static class DbSeeder
     {
-        public static void Seed(FinTrackDbContext context)
+        public const string DemoEmail = "demo@fintrack.cz";
+
+        public static void Seed(FinTrackDbContext context, string demoPasswordHash)
         {
             if (context.Users.Any())
             {
                 return;
             }
 
-            var user = new User
-            {
-                Name = "Testovací uživatel",
-                Email = "test@fintrack.local"
-            };
+            var user = User.Create(DemoEmail, demoPasswordHash, "Demo uživatel");
 
             user.Accounts.Add(new Account { Name = "Běžný účet", Currency = "CZK", InitialBalance = 25000m });
             user.Accounts.Add(new Account { Name = "Spořicí účet", Currency = "CZK", InitialBalance = 100000m });

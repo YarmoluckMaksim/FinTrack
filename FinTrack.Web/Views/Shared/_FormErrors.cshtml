@@ -1,0 +1,11 @@
+@* Chyby celého formuláře (ModelState bez klíče pole) *@
+@{
+    var errors = ViewData.ModelState.TryGetValue(string.Empty, out var entry) ? entry.Errors : null;
+}
+@if (errors is { Count: > 0 })
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+        <span>@string.Join(" ", errors.Select(e => e.ErrorMessage))</span>
+    </div>
+}

@@ -804,3 +804,46 @@ textarea.form-control {
   margin: 0;
   font-weight: 500;
 }
+
+/* ---------- Odhlášení v postranním panelu ---------- */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+button.nav-item-link {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* ---------- Přihlášení / registrace ---------- */
+.auth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48px 16px;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-brand {
+  display: block;
+  margin-bottom: 32px;
+}
+
+.auth-title {
+  margin-bottom: 24px;
+}
+
+.auth-footer {
+  margin: 24px 0 0;
+  color: var(--muted);
+}

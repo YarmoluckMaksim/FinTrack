@@ -12,10 +12,10 @@ namespace FinTrack.Data
             _context = context;
         }
 
-        public void EnsureCreatedAndSeed()
+        public void EnsureCreatedAndSeed(string demoPasswordHash)
         {
             _context.Database.EnsureCreated();
-            DbSeeder.Seed(_context);
+            DbSeeder.Seed(_context, demoPasswordHash);
         }
     }
 }

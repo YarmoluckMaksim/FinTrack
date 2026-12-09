@@ -106,4 +106,85 @@
   <data name="MSG_NO_BUDGETS" xml:space="preserve">
     <value>Zatím žádné rozpočty</value>
   </data>
+  <data name="TTL_LOGIN" xml:space="preserve">
+    <value>Přihlášení</value>
+  </data>
+  <data name="TTL_REGISTER" xml:space="preserve">
+    <value>Registrace</value>
+  </data>
+  <data name="LBL_EMAIL" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="LBL_PASSWORD" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="LBL_CONFIRM_PASSWORD" xml:space="preserve">
+    <value>Heslo znovu</value>
+  </data>
+  <data name="LBL_DISPLAY_NAME" xml:space="preserve">
+    <value>Jméno</value>
+  </data>
+  <data name="LBL_REMEMBER_ME" xml:space="preserve">
+    <value>Zapamatovat přihlášení</value>
+  </data>
+  <data name="BTN_LOGIN" xml:space="preserve">
+    <value>Přihlásit se</value>
+  </data>
+  <data name="BTN_REGISTER" xml:space="preserve">
+    <value>Zaregistrovat se</value>
+  </data>
+  <data name="BTN_LOGOUT" xml:space="preserve">
+    <value>Odhlásit se</value>
+  </data>
+  <data name="MSG_NO_ACCOUNT" xml:space="preserve">
+    <value>Ještě nemáte účet?</value>
+  </data>
+  <data name="MSG_HAVE_ACCOUNT" xml:space="preserve">
+    <value>Už máte účet?</value>
+  </data>
+  <data name="MSG_REGISTERED" xml:space="preserve">
+    <value>Účet byl vytvořen.</value>
+  </data>
+  <data name="MSG_LOGGED_OUT" xml:space="preserve">
+    <value>Byli jste odhlášeni.</value>
+  </data>
+  <data name="ERR_INVALID_LOGIN" xml:space="preserve">
+    <value>Neplatný e-mail nebo heslo.</value>
+  </data>
+  <data name="ERR_EMAIL_REQUIRED" xml:space="preserve">
+    <value>Zadejte e-mail.</value>
+  </data>
+  <data name="ERR_EMAIL_INVALID" xml:space="preserve">
+    <value>Zadejte platnou e-mailovou adresu.</value>
+  </data>
+  <data name="ERR_EMAIL_TOO_LONG" xml:space="preserve">
+    <value>E-mail může mít nejvýše 200 znaků.</value>
+  </data>
+  <data name="ERR_EMAIL_TAKEN" xml:space="preserve">
+    <value>Účet s tímto e-mailem už existuje.</value>
+  </data>
+  <data name="ERR_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Zadejte heslo.</value>
+  </data>
+  <data name="ERR_PASSWORD_LENGTH" xml:space="preserve">
+    <value>Heslo musí mít 8 až 100 znaků.</value>
+  </data>
+  <data name="ERR_CONFIRM_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Zadejte heslo znovu.</value>
+  </data>
+  <data name="ERR_PASSWORDS_MISMATCH" xml:space="preserve">
+    <value>Hesla se neshodují.</value>
+  </data>
+  <data name="ERR_PASSWORD_HASH_INVALID" xml:space="preserve">
+    <value>Heslo se nepodařilo zpracovat.</value>
+  </data>
+  <data name="ERR_DISPLAY_NAME_REQUIRED" xml:space="preserve">
+    <value>Zadejte jméno.</value>
+  </data>
+  <data name="ERR_DISPLAY_NAME_TOO_LONG" xml:space="preserve">
+    <value>Jméno může mít nejvýše 100 znaků.</value>
+  </data>
+  <data name="ERR_CURRENCY_INVALID" xml:space="preserve">
+    <value>Měna musí být třípísmenný kód.</value>
+  </data>
 </root>

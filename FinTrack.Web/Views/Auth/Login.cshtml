@@ -1,0 +1,38 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = L["TTL_LOGIN"];
+    Layout = "_AuthLayout";
+}
+
+<partial name="_FormErrors" />
+
+<form asp-controller="Auth" asp-action="Login" method="post">
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" autocomplete="username" autofocus />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <div class="form-check mb-4">
+        <input asp-for="RememberMe" class="form-check-input" />
+        <label asp-for="RememberMe" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">@L["BTN_LOGIN"]</button>
+</form>
+
+<p class="auth-footer">
+    @L["MSG_NO_ACCOUNT"] <a class="link-ghost" asp-controller="Auth" asp-action="Register">@L["BTN_REGISTER"]</a>
+</p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

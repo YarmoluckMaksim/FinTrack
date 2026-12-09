@@ -3,6 +3,7 @@ using FinTrack.Shared.Enums;
 using FinTrack.Web.Formatting;
 using FinTrack.Web.Resources;
 using FinTrack.Web.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 
@@ -79,6 +80,7 @@ namespace FinTrack.Web.Controllers
             return View(model);
         }
 
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

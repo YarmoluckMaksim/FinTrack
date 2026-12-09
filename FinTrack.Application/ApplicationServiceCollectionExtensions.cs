@@ -1,3 +1,4 @@
+using FinTrack.Application.Auth;
 using FinTrack.Application.Database;
 using FinTrack.Data;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +12,8 @@ namespace FinTrack.Application
         {
             services.AddData(connectionString);
             services.AddScoped<IDatabaseInitializer, DatabaseInitializer>();
+            services.AddSingleton<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<IAuthService, AuthService>();
             return services;
         }
 

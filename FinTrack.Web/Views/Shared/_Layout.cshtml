@@ -65,6 +65,12 @@
                         </li>
                     </ul>
                 </nav>
+                @* Odhlášení dole v panelu *@
+                <form class="sidebar-footer" asp-controller="Auth" asp-action="Logout" method="post">
+                    <button type="submit" class="nav-item-link" title="@User.Identity?.Name">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>@L["BTN_LOGOUT"]
+                    </button>
+                </form>
             </div>
         </aside>
 

@@ -1,3 +1,4 @@
+using FinTrack.Application.Auth;
 using FinTrack.Data;
 
 namespace FinTrack.Application.Database
@@ -5,16 +6,21 @@ namespace FinTrack.Application.Database
     // Inicializace databáze přes abstrakci datové vrstvy
     internal class DatabaseInitializer : IDatabaseInitializer
     {
-        private readonly IDataInitializer _dataInitializer;
+        // Heslo demo uživatele (demo@fintrack.cz)
+        private const string DemoPassword = "Demo123!";
 
-        public DatabaseInitializer(IDataInitializer dataInitializer)
+        private readonly IDataInitializer _dataInitializer;
+        private readonly IPasswordHasher _passwordHasher;
+
+        public DatabaseInitializer(IDataInitializer dataInitializer, IPasswordHasher passwordHasher)
         {
             _dataInitializer = dataInitializer;
+            _passwordHasher = passwordHasher;
         }
 
         public void Initialize()
         {
-            _dataInitializer.EnsureCreatedAndSeed();
+            _dataInitializer.EnsureCreatedAndSeed(_passwordHasher.Hash(DemoPassword));
         }
     }
 }
