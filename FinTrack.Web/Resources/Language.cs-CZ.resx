@@ -31,16 +31,79 @@
   <data name="LBL_REQUEST_ID" xml:space="preserve">
     <value>ID požadavku</value>
   </data>
-  <data name="MSG_WELCOME" xml:space="preserve">
-    <value>Vítejte ve FinTracku</value>
-  </data>
-  <data name="MSG_WELCOME_SUBTITLE" xml:space="preserve">
-    <value>Jednoduchá evidence osobních financí.</value>
-  </data>
   <data name="MSG_COMING_SOON" xml:space="preserve">
     <value>Tato sekce se připravuje.</value>
   </data>
   <data name="ERR_UNEXPECTED" xml:space="preserve">
     <value>Při zpracování požadavku došlo k chybě.</value>
+  </data>
+  <data name="NAV_BUDGETS" xml:space="preserve">
+    <value>Rozpočty</value>
+  </data>
+  <data name="NAV_RECURRING" xml:space="preserve">
+    <value>Opakované</value>
+  </data>
+  <data name="NAV_IMPORT_CSV" xml:space="preserve">
+    <value>Import CSV</value>
+  </data>
+  <data name="LBL_MAIN_NAVIGATION" xml:space="preserve">
+    <value>Hlavní navigace</value>
+  </data>
+  <data name="LBL_CLOSE" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="LBL_TOTAL_BALANCE" xml:space="preserve">
+    <value>Celkový zůstatek</value>
+  </data>
+  <data name="LBL_INCOME" xml:space="preserve">
+    <value>Příjmy</value>
+  </data>
+  <data name="LBL_EXPENSES" xml:space="preserve">
+    <value>Výdaje</value>
+  </data>
+  <data name="LBL_SELECT_MONTH" xml:space="preserve">
+    <value>Vybrat měsíc</value>
+  </data>
+  <data name="LBL_BALANCE_CHART" xml:space="preserve">
+    <value>Vývoj zůstatku v tomto měsíci</value>
+  </data>
+  <data name="LBL_CASH_FLOW_CHART" xml:space="preserve">
+    <value>Příjmy a výdaje za posledních 6 měsíců</value>
+  </data>
+  <data name="LBL_BUDGET_OVER" xml:space="preserve">
+    <value>Rozpočet překročen</value>
+  </data>
+  <data name="TTL_RECENT_TRANSACTIONS" xml:space="preserve">
+    <value>Poslední transakce</value>
+  </data>
+  <data name="TTL_BUDGETS" xml:space="preserve">
+    <value>Rozpočty</value>
+  </data>
+  <data name="TTL_CASH_FLOW" xml:space="preserve">
+    <value>Příjmy a výdaje</value>
+  </data>
+  <data name="BTN_NEW_TRANSACTION" xml:space="preserve">
+    <value>Nová transakce</value>
+  </data>
+  <data name="BTN_SHOW_ALL" xml:space="preserve">
+    <value>Zobrazit vše</value>
+  </data>
+  <data name="BTN_MANAGE" xml:space="preserve">
+    <value>Spravovat</value>
+  </data>
+  <data name="BTN_CREATE_BUDGET" xml:space="preserve">
+    <value>Vytvořit rozpočet</value>
+  </data>
+  <data name="MSG_BUDGET_STATUS" xml:space="preserve">
+    <value>{0} z {1} · zbývá {2}</value>
+  </data>
+  <data name="MSG_BUDGET_EXCEEDED" xml:space="preserve">
+    <value>Překročeno o {0}</value>
+  </data>
+  <data name="MSG_NO_TRANSACTIONS" xml:space="preserve">
+    <value>Zatím žádné transakce</value>
+  </data>
+  <data name="MSG_NO_BUDGETS" xml:space="preserve">
+    <value>Zatím žádné rozpočty</value>
   </data>
 </root>

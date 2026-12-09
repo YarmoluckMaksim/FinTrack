@@ -1,8 +1,111 @@
+@model DashboardViewModel
+@using System.Text.Json
 @{
     ViewData["Title"] = L["TTL_OVERVIEW"];
 }
 
-<div class="py-5 text-center">
-    <h1 class="display-5">@L["MSG_WELCOME"]</h1>
-    <p class="lead text-muted">@L["MSG_WELCOME_SUBTITLE"]</p>
+@section PageActions {
+    <div class="dropdown">
+        <button type="button" class="btn btn-outline-secondary month-picker" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="visually-hidden">@L["LBL_SELECT_MONTH"]:</span>
+            @Html.Month(Model.SelectedMonth)
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            @foreach (var month in Model.AvailableMonths)
+            {
+                <li>
+                    @* TODO: filtrování podle měsíce zatím nepodporuje služba *@
+                    <a class="dropdown-item @(month == Model.SelectedMonth ? "active" : null)"
+                       aria-current="@(month == Model.SelectedMonth ? "true" : null)"
+                       asp-action="Index" asp-route-month="@month.ToString("yyyy-MM")">@Html.Month(month)</a>
+                </li>
+            }
+        </ul>
+    </div>
+    @* TODO: odkaz na formulář nové transakce *@
+    <a class="btn btn-primary" href="#">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i>@L["BTN_NEW_TRANSACTION"]
+    </a>
+}
+
+<section class="hero" aria-labelledby="hero-label">
+    <div>
+        <div id="hero-label" class="hero-label">@L["LBL_TOTAL_BALANCE"]</div>
+        <div class="hero-amount">@Html.MoneyHero(Model.TotalBalance)</div>
+        <dl class="hero-stats">
+            <div>
+                <dt>@L["LBL_INCOME"]</dt>
+                <dd class="money">@Html.MoneyText(Model.MonthIncome, TransactionType.Income)</dd>
+            </div>
+            <div>
+                <dt>@L["LBL_EXPENSES"]</dt>
+                <dd class="money">@Html.MoneyText(Model.MonthExpense, TransactionType.Expense)</dd>
+            </div>
+        </dl>
+    </div>
+    <div class="hero-chart">
+        <canvas data-chart="hero-line"
+                data-chart-data="@JsonSerializer.Serialize(Model.BalanceChart, JsonSerializerOptions.Web)"
+                role="img" aria-label="@L["LBL_BALANCE_CHART"]"></canvas>
+    </div>
+</section>
+
+<div class="dashboard-grid">
+    <section aria-labelledby="recent-title">
+        <div class="section-head">
+            <h2 id="recent-title" class="section-title">@L["TTL_RECENT_TRANSACTIONS"]</h2>
+            @* TODO: odkaz na seznam transakcí *@
+            <a class="link-ghost" href="#">@L["BTN_SHOW_ALL"]</a>
+        </div>
+        @if (Model.RecentTransactions.Count > 0)
+        {
+            <ul class="tx-list">
+                @foreach (var transaction in Model.RecentTransactions)
+                {
+                    <partial name="_TransactionRow" model="transaction" />
+                }
+            </ul>
+        }
+        else
+        {
+            @await Html.PartialAsync("_EmptyState", new EmptyStateViewModel { Icon = "bi-arrow-left-right", Headline = L["MSG_NO_TRANSACTIONS"], ActionText = L["BTN_NEW_TRANSACTION"] })
+        }
+    </section>
+
+    <section aria-labelledby="budgets-title">
+        <div class="section-head">
+            <h2 id="budgets-title" class="section-title">@L["TTL_BUDGETS"]</h2>
+            @* TODO: odkaz na správu rozpočtů *@
+            <a class="link-ghost" href="#">@L["BTN_MANAGE"]</a>
+        </div>
+        @if (Model.Budgets.Count > 0)
+        {
+            <ul class="budget-list">
+                @foreach (var budget in Model.Budgets)
+                {
+                    <partial name="_BudgetProgress" model="budget" />
+                }
+            </ul>
+        }
+        else
+        {
+            @await Html.PartialAsync("_EmptyState", new EmptyStateViewModel { Icon = "bi-bullseye", Headline = L["MSG_NO_BUDGETS"], ActionText = L["BTN_CREATE_BUDGET"] })
+        }
+    </section>
 </div>
+
+<section class="section-chart" aria-labelledby="cashflow-title">
+    <div class="section-head">
+        <h2 id="cashflow-title" class="section-title">@L["TTL_CASH_FLOW"]</h2>
+    </div>
+    <div class="chart-box">
+        <canvas data-chart="cash-flow"
+                data-chart-data="@JsonSerializer.Serialize(Model.CashFlowChart, JsonSerializerOptions.Web)"
+                role="img" aria-label="@L["LBL_CASH_FLOW_CHART"]"></canvas>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/chart.js/dist/chart.umd.min.js"></script>
+}

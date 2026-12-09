@@ -1,0 +1,10 @@
+@model EmptyStateViewModel
+
+<div class="empty-state">
+    <span class="icon-circle icon-circle-lg" aria-hidden="true"><i class="bi @Model.Icon"></i></span>
+    <p class="empty-state-title">@Model.Headline</p>
+    @if (!string.IsNullOrEmpty(Model.ActionText))
+    {
+        <a class="btn btn-primary" href="@(Model.ActionUrl ?? "#")">@Model.ActionText</a>
+    }
+</div>

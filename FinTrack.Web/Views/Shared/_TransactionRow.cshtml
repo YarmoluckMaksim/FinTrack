@@ -1,0 +1,10 @@
+@model TransactionRowViewModel
+
+<li class="tx-row">
+    <span class="icon-circle" aria-hidden="true"><i class="bi @Model.CategoryIcon"></i></span>
+    <div class="tx-main">
+        <div class="tx-title">@Model.Title</div>
+        <div class="tx-meta">@Model.CategoryName · @Html.ShortDate(Model.Date)</div>
+    </div>
+    <div class="tx-amount">@Html.Money(Model.Amount, Model.Type)</div>
+</li>

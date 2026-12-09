@@ -13,6 +13,7 @@ ASP.NET Core MVC, .NET 10 (`net10.0`), EF Core 10 + SQLite (`fintrack.db`). Ре
 - EF Core подключён в Data с `PrivateAssets="compile"`: в Application и Web он недоступен при компиляции (только runtime). Application не трогает `FinTrackDbContext` напрямую — доступ к данным только через публичные интерфейсы Data (сейчас `IDataInitializer`, дальше репозитории/UoW), реализации в Data — `internal`. Не добавлять пакет EF в Application/Web.
 
 ## Web
+- Весь UI строго по `docs/design.md` (макет: `docs/mockup.png`).
 - Контроллеры тонкие: ViewModel → сервис Application (через интерфейс) → View.
 - Никакой бизнес-логики и `DbContext` в контроллерах и View.
 - View работают только с ViewModel/DTO, не с сущностями.

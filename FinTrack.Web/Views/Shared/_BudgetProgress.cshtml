@@ -1,0 +1,28 @@
+@model BudgetProgressViewModel
+
+<li class="budget @(Model.IsOverBudget ? "is-over" : null)">
+    <div class="budget-head">
+        <span class="budget-name">@Model.CategoryName</span>
+        <span class="budget-percent">
+            @if (Model.IsOverBudget)
+            {
+                <i class="bi bi-exclamation-circle" role="img" aria-label="@L["LBL_BUDGET_OVER"]"></i>
+            }
+            @Html.Percent(Model.Percent)
+        </span>
+    </div>
+    <div class="budget-track" role="progressbar" aria-label="@Model.CategoryName"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Model.BarPercent" aria-valuetext="@Html.Percent(Model.Percent)">
+        <div class="budget-fill" style="width: @(Model.BarPercent)%"></div>
+    </div>
+    <div class="budget-note">
+        @if (Model.IsOverBudget)
+        {
+            @L["MSG_BUDGET_EXCEEDED", Html.MoneyText(Model.Exceeded, decimals: false)]
+        }
+        else
+        {
+            @L["MSG_BUDGET_STATUS", Html.MoneyText(Model.Spent, decimals: false, currency: false), Html.MoneyText(Model.Limit, decimals: false), Html.MoneyText(Model.Remaining, decimals: false)]
+        }
+    </div>
+</li>

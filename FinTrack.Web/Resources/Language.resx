@@ -31,16 +31,79 @@
   <data name="LBL_REQUEST_ID" xml:space="preserve">
     <value>Request ID</value>
   </data>
-  <data name="MSG_WELCOME" xml:space="preserve">
-    <value>Welcome to FinTrack</value>
-  </data>
-  <data name="MSG_WELCOME_SUBTITLE" xml:space="preserve">
-    <value>Simple personal finance tracking.</value>
-  </data>
   <data name="MSG_COMING_SOON" xml:space="preserve">
     <value>This section is coming soon.</value>
   </data>
   <data name="ERR_UNEXPECTED" xml:space="preserve">
     <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="NAV_BUDGETS" xml:space="preserve">
+    <value>Budgets</value>
+  </data>
+  <data name="NAV_RECURRING" xml:space="preserve">
+    <value>Recurring</value>
+  </data>
+  <data name="NAV_IMPORT_CSV" xml:space="preserve">
+    <value>Import CSV</value>
+  </data>
+  <data name="LBL_MAIN_NAVIGATION" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="LBL_CLOSE" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="LBL_TOTAL_BALANCE" xml:space="preserve">
+    <value>Total balance</value>
+  </data>
+  <data name="LBL_INCOME" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="LBL_EXPENSES" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="LBL_SELECT_MONTH" xml:space="preserve">
+    <value>Select month</value>
+  </data>
+  <data name="LBL_BALANCE_CHART" xml:space="preserve">
+    <value>Balance trend this month</value>
+  </data>
+  <data name="LBL_CASH_FLOW_CHART" xml:space="preserve">
+    <value>Income and expenses over the last 6 months</value>
+  </data>
+  <data name="LBL_BUDGET_OVER" xml:space="preserve">
+    <value>Over budget</value>
+  </data>
+  <data name="TTL_RECENT_TRANSACTIONS" xml:space="preserve">
+    <value>Recent transactions</value>
+  </data>
+  <data name="TTL_BUDGETS" xml:space="preserve">
+    <value>Budgets</value>
+  </data>
+  <data name="TTL_CASH_FLOW" xml:space="preserve">
+    <value>Cash flow</value>
+  </data>
+  <data name="BTN_NEW_TRANSACTION" xml:space="preserve">
+    <value>New transaction</value>
+  </data>
+  <data name="BTN_SHOW_ALL" xml:space="preserve">
+    <value>Show all</value>
+  </data>
+  <data name="BTN_MANAGE" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="BTN_CREATE_BUDGET" xml:space="preserve">
+    <value>Create budget</value>
+  </data>
+  <data name="MSG_BUDGET_STATUS" xml:space="preserve">
+    <value>{0} of {1} · {2} left</value>
+  </data>
+  <data name="MSG_BUDGET_EXCEEDED" xml:space="preserve">
+    <value>Exceeded by {0}</value>
+  </data>
+  <data name="MSG_NO_TRANSACTIONS" xml:space="preserve">
+    <value>No transactions yet</value>
+  </data>
+  <data name="MSG_NO_BUDGETS" xml:space="preserve">
+    <value>No budgets yet</value>
   </data>
 </root>

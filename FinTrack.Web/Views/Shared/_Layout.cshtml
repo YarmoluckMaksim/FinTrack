@@ -1,3 +1,7 @@
+@{
+    var isOverview = (string?)ViewContext.RouteData.Values["controller"] == "Home"
+        && (string?)ViewContext.RouteData.Values["action"] == "Index";
+}
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -6,52 +10,92 @@
     <title>@ViewData["Title"] - @L["TTL_APP"]</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/FinTrack.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4">
-            <div class="container">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">@L["TTL_APP"]</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-                        aria-controls="mainNav" aria-expanded="false" aria-label="@L["LBL_TOGGLE_NAVIGATION"]">
-                    <span class="navbar-toggler-icon"></span>
+    <div class="app">
+        @* Postranní panel: pevný od lg, pod lg offcanvas *@
+        <aside id="sidebar" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="@L["LBL_MAIN_NAVIGATION"]">
+            <div class="offcanvas-header d-lg-none">
+                <a class="brand" asp-controller="Home" asp-action="Index">@L["TTL_APP"]</a>
+                <button type="button" class="btn btn-ghost btn-icon" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="@L["LBL_CLOSE"]">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
-                <div id="mainNav" class="collapse navbar-collapse">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">@L["NAV_OVERVIEW"]</a>
+            </div>
+            <div class="offcanvas-body">
+                <a class="brand sidebar-brand d-none d-lg-block" asp-controller="Home" asp-action="Index">@L["TTL_APP"]</a>
+                <nav aria-label="@L["LBL_MAIN_NAVIGATION"]">
+                    <ul class="nav-list">
+                        <li>
+                            <a class="nav-item-link @(isOverview ? "active" : null)" aria-current="@(isOverview ? "page" : null)" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-grid-1x2" aria-hidden="true"></i>@L["NAV_OVERVIEW"]
+                            </a>
                         </li>
                         @* Zástupné odkazy – sekce zatím neexistují *@
-                        <li class="nav-item">
-                            <a class="nav-link disabled" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">@L["NAV_ACCOUNTS"]</a>
+                        <li>
+                            <a class="nav-item-link" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">
+                                <i class="bi bi-wallet2" aria-hidden="true"></i>@L["NAV_ACCOUNTS"]
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link disabled" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">@L["NAV_TRANSACTIONS"]</a>
+                        <li>
+                            <a class="nav-item-link" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">
+                                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>@L["NAV_TRANSACTIONS"]
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link disabled" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">@L["NAV_CATEGORIES"]</a>
+                        <li>
+                            <a class="nav-item-link" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">
+                                <i class="bi bi-grid" aria-hidden="true"></i>@L["NAV_CATEGORIES"]
+                            </a>
+                        </li>
+                        <li>
+                            <a class="nav-item-link" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">
+                                <i class="bi bi-bullseye" aria-hidden="true"></i>@L["NAV_BUDGETS"]
+                            </a>
+                        </li>
+                        <li>
+                            <a class="nav-item-link" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">
+                                <i class="bi bi-arrow-repeat" aria-hidden="true"></i>@L["NAV_RECURRING"]
+                            </a>
+                        </li>
+                        <li>
+                            <a class="nav-item-link" href="#" aria-disabled="true" title="@L["MSG_COMING_SOON"]">
+                                <i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i>@L["NAV_IMPORT_CSV"]
+                            </a>
                         </li>
                     </ul>
-                </div>
+                </nav>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+        </aside>
+
+        <div class="app-main">
+            <div class="app-topbar d-lg-none">
+                <a class="brand" asp-controller="Home" asp-action="Index">@L["TTL_APP"]</a>
+                <button type="button" class="btn btn-ghost btn-icon" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+                        aria-controls="sidebar" aria-label="@L["LBL_TOGGLE_NAVIGATION"]">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <main role="main" class="app-content">
+                <header class="page-header">
+                    <h1 class="page-title">@ViewData["Title"]</h1>
+                    @if (IsSectionDefined("PageActions"))
+                    {
+                        <div class="page-actions">
+                            @await RenderSectionAsync("PageActions", required: false)
+                        </div>
+                    }
+                </header>
+                <partial name="_Alert" />
+                @RenderBody()
+            </main>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; @DateTime.Now.Year &ndash; @L["TTL_APP"]
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>
